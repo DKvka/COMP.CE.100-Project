@@ -60,6 +60,7 @@
 #include "xparameters.h"
 #include "Pixel.h"
 #include "Interrupt_setup.h"
+#include "render.h"
 
 //********************************************************************
 //***************TRY TO READ COMMENTS*********************************
@@ -96,7 +97,7 @@ Brief description:
 
 
 Game_State game_state = init_game();
-
+uint8_t current_render_col = 0;
 
 int main()
 {
@@ -139,8 +140,7 @@ void TickHandler(void *CallBackRef){
 
 	//****Write code here ****
 
-
-
+	render_column(current_render_col);
 
 
 
