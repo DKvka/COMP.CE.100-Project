@@ -3,19 +3,29 @@
 
 #include "stdint.h"
 
-const uint8_t MAX_ENEMY_COUNT = 3;
+const uint8_t MAX_ENEMY_COUNT = 8;
 
 typedef struct {
-    uint8_t x, y;
-} Position;
+    int8_t x, y;
+} Vec2;
 
 typedef struct {
-    Position pos;
+    Vec2 pos;
     uint8_t alive;
 } Enemy;
 
 typedef struct {
-    Position player_pos;
+    Vec2 pos;
+    float heading;
+    Vec2 dir;
+
+    float last_explosion;
+
+    uint8_t alive;
+} Player;
+
+typedef struct {
+    Player player;
     Enemy enemies[MAX_ENEMY_COUNT];
 
     Input_State input;
