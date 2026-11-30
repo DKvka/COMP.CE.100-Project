@@ -24,5 +24,7 @@ typedef struct {
 
 Game_State init_game();
 
+void game_update(Game_State* game);
+
 #endif GAME_H
 
