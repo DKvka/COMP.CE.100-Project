@@ -97,7 +97,7 @@ Brief description:
 
 
 Game_State game_state = init_game();
-Render_State render_state = 
+Render_State render_state = init_rendering();
 uint8_t current_render_col = 0;
 
 int main()
