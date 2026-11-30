@@ -119,10 +119,7 @@ int main()
 
 
 	    //Try to avoid writing any code in the main loop.
-		while(1){
-
-
-		}
+		while(1){}
 
 
 		cleanup_platform();
