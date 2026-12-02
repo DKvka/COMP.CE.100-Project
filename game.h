@@ -3,11 +3,9 @@
 
 #include "stdint.h"
 
-const uint8_t MAX_ENEMY_COUNT = 8;
+#include "common.h"
 
-typedef struct {
-    int8_t x, y;
-} Vec2;
+const uint8_t MAX_ENEMY_COUNT = 8;
 
 typedef struct {
     Vec2 pos;

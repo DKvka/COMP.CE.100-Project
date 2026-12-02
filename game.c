@@ -39,7 +39,7 @@ void game_update(Game_State* game) {
     game->player.pos.y += game->player.dir.y;
 
     // Handle enemy logic
-
+    
 
     // Handle shot collisions
 
