@@ -5,7 +5,6 @@
 
 
 
-Render_State init_rendering();
 
 void draw_menu();
 
@@ -17,6 +16,8 @@ void draw_reload(uint8_t reload_state);
 
 void draw_enemy(Vec2 enemy_pos);
 
-void draw_missile(Vec2 missile_pos, Vec2 missile_dir)
+void draw_player(Vec2 player_pos, uint8_t player_dir);
+
+void draw_score(uint8_t score);
 
 #endif RENDER_H
