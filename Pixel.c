@@ -10,8 +10,8 @@
 
 //Table for pixel dots.
 //				 dots[X][Y][COLOR]
-volatile uint8_t dots[8][8][3]={0};
 
+volatile uint8_t dots[8][8][3]={0};
 
 void set_bit(uint8_t* addr, uint8_t mask) {
 	*addr |= mask;
@@ -66,6 +66,11 @@ void setup(){
 	//Final thing in this function is to set SB-bit to 1 to enable transmission to 8-bit register.
 
 	set_bit(CTRL_ADDR, SB_MASK);
+}
+
+void clear_dots()
+{
+	dots = {0};
 }
 
 //Change value of one pixel at led matrix. This function is only used for changing values of dots array
