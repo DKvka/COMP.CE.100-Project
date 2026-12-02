@@ -7,6 +7,11 @@
 
 const uint8_t MAX_ENEMY_COUNT = 8;
 
+typedef enum {
+    IN_MENU,
+    IN_GAME
+} Main_State;
+
 typedef struct {
     Vec2 pos;
     uint8_t alive;
@@ -23,6 +28,8 @@ typedef struct {
 } Player;
 
 typedef struct {
+    Main_State state;
+
     Player player;
     Enemy enemies[MAX_ENEMY_COUNT];
 
