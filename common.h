@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 typedef struct {
-    uint8_t x, y;
+    int8_t x, y;
 } Vec2;
 
 
