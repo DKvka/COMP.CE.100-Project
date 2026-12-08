@@ -13,13 +13,13 @@ typedef enum {
 } Main_State;
 
 typedef struct {
-    uint8_t step_pos;
+    uint8_t step;
     uint8_t alive;
 } Enemy;
 
 typedef struct {
     Vec2 pos;
-    float heading;
+    uint8_t heading;
     Vec2 dir;
 } Player;
 
@@ -29,6 +29,7 @@ typedef struct {
     Player player;
     Enemy enemies[MAX_ENEMY_COUNT];
     uint8_t spawn_cd;
+    uint8_t enemy_ticks;
 
     uint8_t base_hp;
 
@@ -40,5 +41,5 @@ Game_State init_game();
 
 void game_update(Game_State* game);
 
-#endif GAME_H
+#endif // GAME_H
 
