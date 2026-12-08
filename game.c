@@ -20,7 +20,7 @@ enum {
     SPAWN_GAP = 3,
 };
 
-static void enemies_update(Game_State* game) {
+static void update_enemies(Game_State* game) {
     if (++game->enemy_ticks < ENEMY_MOVE_TICKS) return;
     game->enemy_ticks = 0;
 
@@ -46,6 +46,22 @@ static void enemies_update(Game_State* game) {
     }
 }
 
+static void check_shot(Game_State* game) {
+    Vec2 p = game->player.pos;
+    Vec2 d = game->player.dir;
+
+    for (p.x += d.x, p.y += d.y;
+         p.x >= 0 && p.x < 8 && p.y >= 0 && p.y < 8;
+         p.x += d.x, p.y += d.y) {
+        for (int i = 0; i < MAX_ENEMY_COUNT; i++) {
+            Enemy* e = &game->enemies[i];
+            if (e->alive && PATH[e->step].x == p.x && PATH[e->step].y == p.y) {
+                e->alive = 0;
+            }
+        }
+    }
+}
+
 void game_update(Game_State* game) {
     static const Vec2 DIRS[8] = {
         {1, 0}, {1, 1}, {0, 1}, {-1, 1},
@@ -58,6 +74,7 @@ void game_update(Game_State* game) {
             // Wait for play button press
             break;
         case IN_GAME:
+            uint8_t shot = 0;
             // Handle button inputs
             if (game->input.buttons[0]) {
                 game->player.heading = (game->player.heading + 1) & 7; // spsc trick strikes
@@ -69,7 +86,7 @@ void game_update(Game_State* game) {
 
             }
             if (game->input.buttons[3]) {
-
+                shot = 1;
             }
             // Handle switch inputs
             if (game->input.switches[0]) {
@@ -80,16 +97,17 @@ void game_update(Game_State* game) {
             }
 
             // Handle player logic
-            game->player.dir = DIRS[game->player.heading];
-
             Vec2 d = DIRS[game->player.heading];
+            
+            game->player.dir = d;
             game->player.pos.x += d.x;
             game->player.pos.y += d.y;
 
             // Handle enemy logic
-            enemies_update(game)
+            update_enemies(game)
 
             // Handle shot collisions
+            if (shot) check_shot(game);
 
             break;
     }
