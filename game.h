@@ -5,7 +5,7 @@
 
 #include "common.h"
 
-const uint8_t MAX_ENEMY_COUNT = 8;
+#define MAX_ENEMY_COUNT 8
 
 typedef enum {
     IN_MENU,
