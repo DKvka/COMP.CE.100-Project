@@ -21,10 +21,6 @@ typedef struct {
     Vec2 pos;
     float heading;
     Vec2 dir;
-
-    float last_explosion;
-
-    uint8_t alive;
 } Player;
 
 typedef struct {
@@ -33,6 +29,8 @@ typedef struct {
     Player player;
     Enemy enemies[MAX_ENEMY_COUNT];
     uint8_t spawn_cd;
+
+    uint8_t base_hp;
 
     Input_State input;
 } Game_State;
