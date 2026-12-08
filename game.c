@@ -1,14 +1,7 @@
 #include "game.h"
 
-Game_State init_game() {
-    return Game_State {
-        state = IN_MENU;
-
-        player = {};
-        enemies = {};
-
-        input_state = {};
-    };
+Game_State init_game(void) {
+    return (Game_State){ .state = IN_MENU };
 }
 
 void game_update(Game_State* game) {
