@@ -12,17 +12,22 @@ Game_State init_game() {
 }
 
 void game_update(Game_State* game) {
-    switch game->state {
+    static const Vec2 DIRS[8] = {
+        {1, 0}, {1, 1}, {0, 1}, {-1, 1},
+        {-1, 0}, {-1, -1}, {0, -1}, {1, -1},
+    };
+    
+    switch (game->state) {
         case IN_MENU:
             // Wait for play button press
             break;
         case IN_GAME:
             // Handle button inputs
             if (game->input.buttons[0]) {
-                game->player.heading += 45;
-            } 
+                game->player.heading = (game->player.heading + 1) & 7; // spsc trick strikes
+            }
             if (game->input.buttons[1]) {
-                game->player.heading -= 45;
+                game->player.heading = (game->player.heading - 1) & 7; // spsc trick strikes again
             }
             if (game->input.buttons[2]) {
 
@@ -39,11 +44,12 @@ void game_update(Game_State* game) {
             }
 
             // Handle player logic
-            game->player.dir.x = cos(game->player.heading);
-            game->player.dir.y = sin(game->player.heading);
+            game->player.dir.x = roundf(cosf(game->player.heading));
+            game->player.dir.y = roundf(sinf(game->player.heading));
 
-            game->player.pos.x += game->player.dir.x;
-            game->player.pos.y += game->player.dir.y;
+            Vec2 d = DIRS[game->player.heading];
+            game->player.pos.x += d.x;
+            game->player.pos.y += d.y;
 
             // Handle enemy logic
             
