@@ -1,7 +1,7 @@
 #include "game.h"
 
 Game_State init_game(void) {
-    return (Game_State){ .state = IN_MENU };
+    return (Game_State){ .state = IN_MENU, .player.dir = {1, 1};
 }
 
 void game_update(Game_State* game) {
@@ -37,8 +37,7 @@ void game_update(Game_State* game) {
             }
 
             // Handle player logic
-            game->player.dir.x = roundf(cosf(game->player.heading));
-            game->player.dir.y = roundf(sinf(game->player.heading));
+            game->player.dir = DIRS[game->player.heading];
 
             Vec2 d = DIRS[game->player.heading];
             game->player.pos.x += d.x;
