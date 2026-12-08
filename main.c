@@ -141,7 +141,9 @@ void TickHandler(void *CallBackRef){
 
 	//****Write code here ****
 
+
 	render_column(current_render_col);
+	current_render_col = (current_render_col + 1) & 7;
 
 
 
@@ -165,8 +167,12 @@ void TickHandler1(void *CallBackRef){
 
 	//****Write code here ****
 
-
-
+	render_state = game_update(&game_state);
+	if (game_state.state == IN_MENU) {
+		draw_menu(render_state.score);
+	} else {
+		draw_frame(render_state);
+	}
 
 
     // MUST HAPPEN LAST (OR AFTER INPUT IS HANDLED)

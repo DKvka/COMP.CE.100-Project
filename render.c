@@ -24,7 +24,7 @@ uint8_t game_board[8][8][3] = {
     { {GREEN}, {GREEN},  {GREEN},  {GREEN},  {GREEN}, {GREEN}, {GREEN}, {GREEN} }
 };
 
-void draw_menu(Render_State r_state) {
+void draw_menu(uint8_t score) {
     clear_dots();
 
     SetPixel(5, 1, RED);
@@ -41,7 +41,7 @@ void draw_menu(Render_State r_state) {
     SetPixel(5, 6, BLUE);
 
     uint8_t row = 7
-    for (uint8_t i = 0; i < r_state.score; i++) {
+    for (uint8_t i = 0; i < score; i++) {
         SetPixel(0, row, ORANGE);
     }
 
@@ -59,16 +59,23 @@ void draw_frame(Render_State r_state) {
     }
 
     draw_player(r_state.player_pos, r_state.player_dir);
-
-
+    if (r_state.shot) {
+        draw_shot(r_state.player_dir, r_state.player_pos)
+    }
 
 }
 
+void draw_shot(Vec d, Vec2 p) {
+    for (p.x += d.x, p.y += d.y;
+        p.x >= 0 && p.x < 8 && p.y >= 0 && p.y < 8;
+        p.x += d.x, p.y += d.y) {
+        SetPixel(p.x, p.y, RED);
+    }
+}
+
 void render_column(uint8_t x) {
-	for (uint8_t x = 0; x < 8; x++) {
-		run(x);	
-		open_line(x);
-	}
+    run(x);	
+    open_line(x);
 }
 
 void draw_board() {

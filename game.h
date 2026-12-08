@@ -32,6 +32,8 @@ typedef struct {
     uint8_t enemy_ticks;
 
     uint8_t base_hp;
+    uint8_t score;
+    uint8_t shot;
 
     Input_State input;
 } Game_State;
@@ -39,7 +41,10 @@ typedef struct {
 
 Game_State init_game();
 
-void game_update(Game_State* game);
+Render_State create_render_state_from_game_state(Game_State* game);
+
+Render_State game_update(Game_State* game);
+
 
 #endif // GAME_H
 

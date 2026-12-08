@@ -61,12 +61,35 @@ static void check_shot(Game_State* game) {
             Enemy* e = &game->enemies[i];
             if (e->alive && PATH[e->step].x == p.x && PATH[e->step].y == p.y) {
                 e->alive = 0;
+                game->score++;
             }
         }
     }
 }
 
-void game_update(Game_State* game) {
+Render_State create_render_state_from_game_state(Game_State* game) {
+    Render_State newRState = {0};
+    uint8_t enemy_cnt = 0;
+    Vec2 enemy_pos[16] = {0};
+
+    Enemy enmis[MAX_ENEMY_COUNT] = game->enemies;
+    for (uint8_t i = 0; i < MAX_ENEMY_COUNT; i++) {
+        if (enmis.alive) {
+            enemy_pos[enemy_cnt++] = PATH[enmis.step];
+        }
+    }
+    newRState.enemy_count = enemy_cnt;
+    newRState.player_pos = game->player.pos;
+    newRState.player_dir = game->player.dir;
+    newRState.enemy_positions = enemy_pos;
+    newRState.score = game->score;
+
+
+    return newRState;
+
+}
+
+Render_State game_update(Game_State* game) {
     static const Vec2 DIRS[8] = {
         {1, 0}, {1, 1}, {0, 1}, {-1, 1},
         {-1, 0}, {-1, -1}, {0, -1}, {1, -1},
@@ -79,7 +102,7 @@ void game_update(Game_State* game) {
             if (game->input.buttons[0]) start_game(game)
             break;
         case IN_GAME: {
-            uint8_t shot = 0;
+            game->shot = 0;
             // Handle button inputs
             if (game->input.buttons[0]) {
                 game->player.heading = (game->player.heading + 1) & 7; // spsc trick strikes
@@ -91,7 +114,7 @@ void game_update(Game_State* game) {
 
             }
             if (game->input.buttons[3]) {
-                shot = 1;
+                game->shot = 1;
             }
             // Handle switch inputs
             if (game->input.switches[0]) {
@@ -114,7 +137,7 @@ void game_update(Game_State* game) {
             if (!game->base_hp) game->state = IN_MENU;
 
             // Handle shot collisions
-            if (shot) check_shot(game);
+            if (game->shot) check_shot(game);
 
             break;
         }

@@ -11,7 +11,6 @@
 //Table for pixel dots.
 //				 dots[X][Y][COLOR]
 
-volatile uint8_t dots[8][8][3]={0};
 
 void set_bit(uint8_t* addr, uint8_t mask) {
 	*addr |= mask;
