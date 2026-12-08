@@ -1,7 +1,11 @@
 #include "game.h"
 
 Game_State init_game(void) {
-    return (Game_State){ .state = IN_MENU, .player.dir = {1, 1};
+    return (Game_State){ .state = IN_MENU, .player.dir = {1, 1} };
+}
+
+static void start_game(Game_State* game) {
+    *game = (Game_State){ .state = IN_GAME, .base_hp = 3 };
 }
 
 static const Vec2 PATH[] = {
@@ -16,7 +20,7 @@ static const Vec2 PATH[] = {
 
 enum {
     PATH_LEN = sizeof PATH / sizeof PATH[0],
-    ENEMY_MOVE_MS = 500,
+    ENEMY_MOVE_TICKS = 5,
     SPAWN_GAP = 3,
 };
 
@@ -72,8 +76,9 @@ void game_update(Game_State* game) {
     switch (game->state) {
         case IN_MENU:
             // Wait for play button press
+            if (game->input.buttons[0]) start_game(game)
             break;
-        case IN_GAME:
+        case IN_GAME: {
             uint8_t shot = 0;
             // Handle button inputs
             if (game->input.buttons[0]) {
@@ -104,11 +109,16 @@ void game_update(Game_State* game) {
             game->player.pos.y += d.y;
 
             // Handle enemy logic
-            update_enemies(game)
+            update_enemies(game);
+            // TODO: death animation!
+            if (!game->base_hp) game->state = IN_MENU;
 
             // Handle shot collisions
             if (shot) check_shot(game);
 
             break;
+        }
     }
+
+    return create_render_state_from_game_state(game)
 }
