@@ -9,18 +9,19 @@ static void start_game(Game_State* game) {
 }
 
 static const Vec2 PATH[] = {
-    {7,0}, {6,0}, {5,0}, {4,0}, {3,0}, {2,0}, {1,0},
-    {1,1}, {1,2},
-    {2,2}, {3,2}, {4,2}, {5,2}, {6,2}, {7,2},
-    {7,3}, {7,4}, {7,5},
-    {6,5}, {5,5},
-    {5,4}, {4,4}, {3,4},
-    {3,5},
+    {7,0}, {6,0}, {5,0}, {4,0}, {3,0}, {2,0}, {1,0}, {0, 0},
+    {0,1}, {0,2},
+    {1, 2}, {2,2}, {3,2}, {4,2}, {5,2}, {6,2}, {7,2},
+    {7,3}, {7,4},
+    {6,4}, {5,4},
+    {5,5}, {5, 6},
+    {4, 6}, {3, 6}
 };
 
 enum {
-    PATH_LEN = sizeof PATH / sizeof PATH[0],
+    PATH_LEN = sizeof(PATH) / sizeof(PATH[0]),
     ENEMY_MOVE_TICKS = 5,
+	PLAYER_MOVE_TICKS = 10,
     SPAWN_GAP = 3,
 };
 
@@ -44,7 +45,7 @@ static void update_enemies(Game_State* game) {
     for (int i = 0; i < MAX_ENEMY_COUNT; i++) {
         if (!game->enemies[i].alive) {
             game->enemies[i] = (Enemy){ .alive = 1 };
-            game->spawn_cooldown = SPAWN_GAP - 1;
+            game->spawn_cd = SPAWN_GAP - 1;
             break;
         }
     }
@@ -70,18 +71,19 @@ static void check_shot(Game_State* game) {
 Render_State create_render_state_from_game_state(Game_State* game) {
     Render_State newRState = {0};
     uint8_t enemy_cnt = 0;
-    Vec2 enemy_pos[16] = {0};
+    Vec2 enemy_poses[16] = {0};
 
-    Enemy enmis[MAX_ENEMY_COUNT] = game->enemies;
+    Enemy enemies[MAX_ENEMY_COUNT];
+    memcpy(enemies, game->enemies, sizeof(game->enemies));
     for (uint8_t i = 0; i < MAX_ENEMY_COUNT; i++) {
-        if (enmis.alive) {
-            enemy_pos[enemy_cnt++] = PATH[enmis.step];
+        if (enemies[i].alive) {
+            enemy_poses[enemy_cnt++] = PATH[enemies[i].step];
         }
     }
     newRState.enemy_count = enemy_cnt;
     newRState.player_pos = game->player.pos;
     newRState.player_dir = game->player.dir;
-    newRState.enemy_positions = enemy_pos;
+    memcpy(newRState.enemy_positions, enemy_poses, sizeof(enemy_poses));
     newRState.score = game->score;
 
 
@@ -99,7 +101,7 @@ Render_State game_update(Game_State* game) {
     switch (game->state) {
         case IN_MENU:
             // Wait for play button press
-            if (game->input.buttons[0]) start_game(game)
+            if (game->input.buttons[0]) start_game(game);
             break;
         case IN_GAME: {
             game->shot = 0;
@@ -125,16 +127,22 @@ Render_State game_update(Game_State* game) {
             }
 
             // Handle player logic
-            Vec2 d = DIRS[game->player.heading];
-            
-            game->player.dir = d;
-            game->player.pos.x += d.x;
-            game->player.pos.y += d.y;
+            if (++game->player_ticks > PLAYER_MOVE_TICKS) {
+            	game->player_ticks = 0;
 
+            	Vec2 d = DIRS[game->player.heading];
+
+				game->player.dir = d;
+				if (!(game->player.pos.x + d.x > 7 || game->player.pos.x + d.x < 0 || game->player.pos.y + d.y > 7 || game->player.pos.y + d.y < 0 ) ) {
+					game->player.pos.x += d.x;
+					game->player.pos.y += d.y;
+				}
+            }
+            
             // Handle enemy logic
             update_enemies(game);
-            // TODO: death animation!
             if (!game->base_hp) game->state = IN_MENU;
+            if (game->score > 7) game->state = IN_MENU;
 
             // Handle shot collisions
             if (game->shot) check_shot(game);
@@ -143,5 +151,5 @@ Render_State game_update(Game_State* game) {
         }
     }
 
-    return create_render_state_from_game_state(game)
+    return create_render_state_from_game_state(game);
 }
