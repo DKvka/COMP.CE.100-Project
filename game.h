@@ -3,6 +3,7 @@
 
 #include "stdint.h"
 
+#include "input.h"
 #include "common.h"
 
 #define MAX_ENEMY_COUNT 8
@@ -30,6 +31,7 @@ typedef struct {
     Enemy enemies[MAX_ENEMY_COUNT];
     uint8_t spawn_cd;
     uint8_t enemy_ticks;
+    uint8_t player_ticks;
 
     uint8_t base_hp;
     uint8_t score;
