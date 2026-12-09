@@ -2,7 +2,7 @@
  * Pixel.c
  *
  *  Created on: 11-11-26
- *      Author: Diego Koivukangas && Ossi H�rk�nen
+ *      Author: Diego Koivukangas && Ossi Hï¿½rkï¿½nen
  */
 
 #include "Pixel.h"
@@ -69,14 +69,14 @@ void setup(){
 
 void clear_dots()
 {
-	dots = {0};
+	memset(dots, 0, sizeof(dots));
 }
 
 //Change value of one pixel at led matrix. This function is only used for changing values of dots array
-void SetPixel(uint8_t x,uint8_t y, uint8_t r, uint8_t g, uint8_t b){
-	dots[x][y][0] = b;
-	dots[x][y][1] = g;
-	dots[x][y][2] = r;
+void SetPixel(uint8_t x,uint8_t y, Color color){
+	dots[x][y][0] = color.b;
+	dots[x][y][1] = color.g;
+	dots[x][y][2] = color.r;
 }
 
 
