@@ -60,7 +60,11 @@
 #include "xparameters.h"
 #include "Pixel.h"
 #include "Interrupt_setup.h"
+
 #include "render.h"
+#include "common.h"
+#include "game.h"
+
 
 //********************************************************************
 //***************TRY TO READ COMMENTS*********************************
@@ -96,7 +100,7 @@ Brief description:
 *****************************************************************************************/
 
 
-Game_State game_state = init_game();
+Game_State game_state;
 Render_State render_state = {0};
 uint8_t current_render_col = 0;
 
@@ -115,6 +119,7 @@ int main()
 	    //Setup screen
 	    setup();
 
+	    game_state = init_game();
 
 	    Xil_ExceptionEnable();
 
@@ -176,7 +181,7 @@ void TickHandler1(void *CallBackRef){
 
 
     // MUST HAPPEN LAST (OR AFTER INPUT IS HANDLED)
-    game_state.input = {};
+    memset(&game_state.input, 0, sizeof(game_state.input));
 
 	//****END OF OWN CODE*****************
 	//clear timer interrupt status. DO NOT REMOVE
@@ -197,13 +202,13 @@ void ButtonHandler(void *CallBackRef, u32 Bank, u32 Status){
 	//If true, btn0 was used to trigger interrupt
 
 
-    if (Status == 0x01) game_state.input.buttons[0] = 1;
-    if (Status == 0x02) game_state.input.buttons[1] = 1;
-    if (Status == 0x04) game_state.input.buttons[2] = 1;
-    if (Status == 0x08) game_state.input.buttons[3] = 1;
+    if (Status == 0x01) game_state.input.buttons[2] = 1;
+    if (Status == 0x02) game_state.input.buttons[3] = 1;
+    if (Status == 0x04) game_state.input.buttons[1] = 1;
+    if (Status == 0x08) game_state.input.buttons[0] = 1;
 
-    if (Status == 0x10) game_state.input.buttons[0] = 1;
-    if (Status == 0x20) game_state.input.buttons[1] = 1;
+    if (Status == 0x10) game_state.input.buttons[1] = 1;
+    if (Status == 0x20) game_state.input.buttons[0] = 1;
 
 
 	//****END OF OWN CODE*****************
