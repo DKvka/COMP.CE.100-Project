@@ -2,12 +2,13 @@
  * Pixel.h
  *
  *  Created on: 25-11-2026
- *      Author: Ossi Härkönen, Diego Koivukangas
+ *      Author: Ossi HÃ¤rkÃ¶nen, Diego Koivukangas
  */
 
 #ifndef PIXEL_H_
 #define PIXEL_H_
 
+#include "common.h"
 #include "platform.h"
 #include "xil_printf.h"
 #include "sleep.h"
@@ -29,11 +30,11 @@ static const uint8_t SB_MASK = 0b00000100;
 static const uint8_t LAT_MASK = 0b00000010;
 static const uint8_t RST_MASK = 0b00000001;
 
-volatile uint8_t dots[8][8][3]={0};
+static volatile uint8_t dots[8][8][3]={0};
 
 void setup();
 void clear_dots();
-void SetPixel(uint8_t x,uint8_t y, uint8_t r, uint8_t g, uint8_t b);
+void SetPixel(uint8_t x,uint8_t y, Color color);
 void run(uint8_t x);
 void latch();
 void open_line(uint8_t x);
