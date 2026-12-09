@@ -8,7 +8,9 @@ typedef struct {
     int8_t x, y;
 } Vec2;
 
-
+typedef struct {
+	uint8_t r, g, b;
+} Color;
 
 
 typedef struct {
@@ -25,4 +27,4 @@ typedef struct {
 } Render_State;
 
 
-#endif
+#endif COMMON_H
