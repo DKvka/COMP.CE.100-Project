@@ -6,6 +6,8 @@
 
 
 
+void render();
+
 void draw_menu(uint8_t score);
 
 void draw_frame(Render_State r_state);

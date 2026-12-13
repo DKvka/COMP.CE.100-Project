@@ -85,6 +85,7 @@ Render_State create_render_state_from_game_state(Game_State* game) {
     newRState.player_dir = game->player.dir;
     memcpy(newRState.enemy_positions, enemy_poses, sizeof(enemy_poses));
     newRState.score = game->score;
+    newRState.shot = game->shot;
 
 
     return newRState;

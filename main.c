@@ -102,7 +102,6 @@ Brief description:
 
 Game_State game_state;
 Render_State render_state = {0};
-uint8_t current_render_col = 0;
 
 int main()
 {
@@ -145,13 +144,7 @@ void TickHandler(void *CallBackRef){
 
 
 	//****Write code here ****
-
-
-	render_column(current_render_col);
-	current_render_col = (current_render_col + 1) & 7;
-
-
-
+	render();
 
 	//****END OF OWN CODE*****************
 
