@@ -144,7 +144,7 @@ void TickHandler(void *CallBackRef){
 
 
 	//****Write code here ****
-	render();
+	render(render_state);
 
 	//****END OF OWN CODE*****************
 

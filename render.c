@@ -26,7 +26,7 @@ Color game_board[8][8] = {
 int shotTimer = 0;
 uint8_t current_render_col = 0;
 
-void render() {
+void render(Render_State render_state) {
 	if (render_state.shot && current_render_col == 0) {
 		draw_shot(render_state.player_dir, render_state.player_pos);		
 	}
