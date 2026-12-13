@@ -20,7 +20,7 @@
 
 .data
 	dir: .byte 1		//8-bit variable for direction
-	                    // Add position here
+	pos: .byte 1        // Add position here
 
 
 .text
@@ -32,11 +32,37 @@ blinker:
 
 	push {r0}				//Push used register to stack
 
+    cmp r2, =dir, #0
+    bne .go_left
+    .go_right
 
-
+.done
+    str =pos, =0x41200000
+    
 	pop {r0}				//Pop register from stack, Remember the pop order if used more than one register (first pushed, last popped)
 	bx lr					//Return to place where this function has been called.
 
 
+go_left:
+    lsl r3, =pos, #1
+    str r3, =pos
 
+    cmp =pos, #8
+    bne .done
+
+    str #0, =dir
+
+    b .done
+
+
+go_right:
+    rsl r3, =pos, #1
+    str r3, =pos
+
+    cmp =pos, #1
+    bne .done
+
+    str #1, =dir
+
+    b .done
 
