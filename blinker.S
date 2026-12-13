@@ -1,26 +1,7 @@
 
-//ARM INSTRUCTIONS
-//Instructions are conditional
-//32-bit instruction
-
-
-//How to load data from memory:
-//LDR R0, =variable 	(Load address to register. You can use any global variable defined in main.c, or variable found here)
-//LDR R1, [R0] 			(Load data from address, in this case 32-bit data)
-//LDRB R1, [R0] 		(Load data from address, in this case 8-bit data)
-//******
-//LDR R0, =0x123456		(Load address to register, Use only if you know the memory address)
-//LDR R1, [R0]			(load data from address, in this case 32-bit data)
-//LDRB R1, [R0]			(load data from address, in this case 8-bit data)
-
-//How to store data to memory:
-//STR R1,[R0]			(R1 contains the data and R0 contains the address where  to store, 32-bit)
-//STRB R1,[R0]			(R1 contains the data and R0 contains the address where  to store, 8-bit)
-
-
 .data
-	dir: .byte 1		//8-bit variable for direction
-	pos: .byte 1        // Add position here
+	dir: .word 1
+	pos: .word 1
 
 
 .text
@@ -30,39 +11,49 @@
 
 blinker:
 
-	push {r0}				//Push used register to stack
+	push {r0, r4, r5, r7}				//Push used register to stack
 
-    cmp r2, =dir, #0
+    ldr r7, =dir
+    ldr r3, [r7]
+    cmp r3, #0
     bne .go_left
-    .go_right
+    b .go_right
 
-.done
-    str =pos, =0x41200000
+.done:
+    ldr r4, =pos
+    ldr r2, [r4]
+    ldr r5, =0x41200000
+    str r2, [r5]
     
-	pop {r0}				//Pop register from stack, Remember the pop order if used more than one register (first pushed, last popped)
-	bx lr					//Return to place where this function has been called.
+	pop {r0, r4, r5, r7}
+	bx lr
 
 
-go_left:
-    lsl r3, =pos, #1
-    str r3, =pos
+.go_left:
+    ldr r4, =pos
+    ldr r2, [r4]
+    lsl r3, r2, #1
+    str r3, [r4]
 
-    cmp =pos, #8
+    cmp r3, #8
     bne .done
 
-    str #0, =dir
+    mov r3, #0
+    str r3, [r7]
 
     b .done
 
 
-go_right:
-    rsl r3, =pos, #1
-    str r3, =pos
+.go_right:
+    ldr r4, =pos
+    ldr r2, [r4]
+    lsr r3, r2, #1
+    str r3, [r4]
 
-    cmp =pos, #1
+    cmp r3, #1
     bne .done
 
-    str #1, =dir
+    str r3, [r7]
 
     b .done
 
