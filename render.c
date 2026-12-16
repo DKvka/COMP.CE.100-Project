@@ -25,15 +25,17 @@ Color game_board[8][8] = {
 };
 int shotTimer = 0;
 uint8_t current_render_col = 0;
+uint8_t IN_GAME = 0;
 
-void render(Render_State render_state) {
-	if (render_state.shot && current_render_col == 0) {
-		draw_shot(render_state.player_dir, render_state.player_pos);		
+void render(Render_State r_state) {
+	if (r_state.shot && current_render_col == 0 && IN_GAME) {
+		draw_shot(r_state.player_dir, r_state.player_pos);
 	}
 	render_column(current_render_col);
 	current_render_col = (current_render_col + 1) & 7;
 }
 void draw_menu(uint8_t score) {
+	IN_GAME = 0;
     clear_dots();
 
     SetPixel(5, 1, RED);
@@ -57,6 +59,7 @@ void draw_menu(uint8_t score) {
 }
 
 void draw_frame(Render_State r_state) {
+	IN_GAME = 1;
     clear_dots();
 
     draw_board();
@@ -75,7 +78,8 @@ void draw_frame(Render_State r_state) {
 
 void draw_shot(Vec2 d, Vec2 p) {
     Color color = BLACK;
-    color.r += (shotTimer--) * 25;
+    color.r = (shotTimer) * 25;
+    color.b = (shotTimer--) * 25;
     for (p.x += d.x, p.y += d.y;
         p.x >= 0 && p.x < 8 && p.y >= 0 && p.y < 8;
         p.x += d.x, p.y += d.y) {
@@ -84,6 +88,7 @@ void draw_shot(Vec2 d, Vec2 p) {
 }
 
 void render_column(uint8_t x) {
+	open_line(8);
     run(x);	
     open_line(x);
 }
@@ -107,7 +112,7 @@ void draw_player(Vec2 player_pos, Vec2 player_dir)
     uint8_t x = player_pos.x;
     uint8_t y = player_pos.y;
 
-    SetPixel(x, y, RED);
+    SetPixel(x, y, MAGENTA);
     SetPixel(x - player_dir.x, y - player_dir.y, YELLOW);
 }
 
