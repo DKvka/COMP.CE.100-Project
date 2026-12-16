@@ -99,6 +99,7 @@ Brief description:
 
 *****************************************************************************************/
 
+extern void blinker(void);
 
 Game_State game_state;
 Render_State render_state = {0};
@@ -164,6 +165,7 @@ void TickHandler1(void *CallBackRef){
 	uint32_t StatusEvent;
 
 	//****Write code here ****
+	blinker();
 
 	render_state = game_update(&game_state);
 	if (game_state.state == IN_MENU) {
@@ -197,11 +199,11 @@ void ButtonHandler(void *CallBackRef, u32 Bank, u32 Status){
 
     if (Status == 0x01) game_state.input.buttons[2] = 1;
     if (Status == 0x02) game_state.input.buttons[3] = 1;
-    if (Status == 0x04) game_state.input.buttons[1] = 1;
-    if (Status == 0x08) game_state.input.buttons[0] = 1;
+    if (Status == 0x04) game_state.input.buttons[0] = 1;
+    if (Status == 0x08) game_state.input.buttons[1] = 1;
 
-    if (Status == 0x10) game_state.input.buttons[1] = 1;
-    if (Status == 0x20) game_state.input.buttons[0] = 1;
+    if (Status == 0x10) game_state.input.switches[1] = 1;
+    if (Status == 0x20) game_state.input.switches[0] = 1;
 
 
 	//****END OF OWN CODE*****************
