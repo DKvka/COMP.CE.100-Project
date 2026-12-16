@@ -1,11 +1,17 @@
 #include "game.h"
 
 Game_State init_game(void) {
-    return (Game_State){ .state = IN_MENU, .player.dir = {1, 1} };
+    return (Game_State){ .state = IN_MENU };
 }
 
 static void start_game(Game_State* game) {
-    *game = (Game_State){ .state = IN_GAME, .base_hp = 3 };
+    *game = (Game_State){
+    	.state = IN_GAME,
+    	.base_hp = 3,
+		.player.dir = {0, -1},
+		.player.pos = {3,4 },
+		.player.heading = 6
+    };
 }
 
 static const Vec2 PATH[] = {
